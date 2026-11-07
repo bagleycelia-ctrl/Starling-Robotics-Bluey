@@ -1,0 +1,19 @@
+{
+  "name": "starling-robotics-bluey",
+  "productName": "Starling Robotics Bluey Edition",
+  "version": "1.0.0",
+  "description": "Block-based programming for Arduino robot car",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "node scripts/start.js"
+  },
+  "devDependencies": {
+    "electron": "^28.3.3"
+  },
+  "dependencies": {
+    "blockly": "^10.3.1"
+  },
+  "allowScripts": {
+    "electron@28.3.3": true
+  }
+}
