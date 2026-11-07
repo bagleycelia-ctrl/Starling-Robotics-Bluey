@@ -24,7 +24,7 @@
       this.FIELD_DROPDOWN_SVG_ARROW_DATAURI = 'data:image/svg+xml;charset=utf-8,' +
         encodeURIComponent(
           '<svg xmlns="http://www.w3.org/2000/svg" width="12.71" height="8.79" viewBox="0 0 12.71 8.79">' +
-          '<path d="M6.36,7.79a1.43,1.43,0,0,1-1-.42L1.42,3.45a1.44,1.44,0,0,1,0-2c0.56-.56,9.31-0.56,9.87,0a1.44,1.44,0,0,1,0,2L7.37,7.37A1.43,1.43,0,0,1,6.36,7.79Z" fill="#1F3A5F"/>' +
+          '<path d="M6.36,7.79a1.43,1.43,0,0,1-1-.42L1.42,3.45a1.44,1.44,0,0,1,0-2c0.56-.56,9.31-0.56,9.87,0a1.44,1.44,0,0,1,0,2L7.37,7.37A1.43,1.43,0,0,1,6.36,7.79Z" fill="#413F64"/>' +
           '</svg>'
         );
     }
@@ -44,17 +44,17 @@
       size: 13,
     },
     componentStyles: {
-      workspaceBackgroundColour: '#EEF6FD',
-      toolboxBackgroundColour: '#C9E1F7',
-      toolboxForegroundColour: '#1F3A5F',
-      flyoutBackgroundColour: '#FFF6EA',
-      flyoutForegroundColour: '#1F3A5F',
+      workspaceBackgroundColour: '#EEF7FD',
+      toolboxBackgroundColour: '#D4EBFA',
+      toolboxForegroundColour: '#413F64',
+      flyoutBackgroundColour: '#FFFFFF',
+      flyoutForegroundColour: '#413F64',
       flyoutOpacity: 1,
-      scrollbarColour: '#9CC8F0',
-      scrollbarOpacity: 0.7,
-      insertionMarkerColour: '#F4A259',
+      scrollbarColour: '#F2A66E',
+      scrollbarOpacity: 1,
+      insertionMarkerColour: '#FAB070',
       insertionMarkerOpacity: 0.5,
-      cursorColour: '#4A8FD4',
+      cursorColour: '#F2A66E',
     },
   });
 
@@ -64,7 +64,7 @@
     scrollbars: true,
     trashcan: true,
     zoom: { controls: true, wheel: true, startScale: 1.0, maxScale: 2, minScale: 0.5 },
-    grid: { spacing: 26, length: 3, colour: '#CFE3F6', snap: true },
+    grid: { spacing: 26, length: 3, colour: '#C4E2F5', snap: true },
     theme: kidTheme,
     sounds: false,
   });

@@ -6,7 +6,7 @@ window.CAR_TOOLBOX = {
     {
       kind: 'category',
       name: 'Control',
-      colour: '#4A8FD4',
+      colour: '#E37939',
       contents: [
         { kind: 'block', type: 'car_start' },
         { kind: 'block', type: 'car_end' },
@@ -16,7 +16,7 @@ window.CAR_TOOLBOX = {
     {
       kind: 'category',
       name: 'Movement',
-      colour: '#F09A4A',
+      colour: '#F4A060',
       contents: [
         { kind: 'block', type: 'car_move_forward',   fields: { DURATION: 1 } },
         { kind: 'block', type: 'car_move_backward',  fields: { DURATION: 1 } },
@@ -31,7 +31,7 @@ window.CAR_TOOLBOX = {
     {
       kind: 'category',
       name: 'Loops',
-      colour: '#36598A',
+      colour: '#BF6430',
       contents: [
         { kind: 'block', type: 'car_repeat',       fields: { TIMES: 3 } },
         { kind: 'block', type: 'car_loop_forever' },
@@ -40,7 +40,7 @@ window.CAR_TOOLBOX = {
     {
       kind: 'category',
       name: 'Lights',
-      colour: '#E2B33C',
+      colour: '#EBA548',
       contents: [
         { kind: 'block', type: 'car_light_on' },
         { kind: 'block', type: 'car_light_off' },

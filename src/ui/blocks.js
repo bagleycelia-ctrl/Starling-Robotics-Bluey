@@ -4,12 +4,12 @@
   'use strict';
 
   // ── Colour palette ──────────────────────────────────────────────────────────
-  var COLOUR_CONTROL  = '#4A8FD4'; // Bluey blue
-  var COLOUR_MOVE     = '#F09A4A'; // Bingo orange (movement + turns + set speed)
-  var COLOUR_TURN     = '#F09A4A'; // same — merged into Movement
-  var COLOUR_MISC     = '#4A8FD4'; // Bluey blue (wait — lives in Control)
-  var COLOUR_LOOP     = '#36598A'; // Bandit navy
-  var COLOUR_LIGHT    = '#E2B33C'; // sunny yellow (LED / lights) — distinct from Movement's orange
+  var COLOUR_CONTROL  = '#E37939'; // Bingo's orange patches
+  var COLOUR_MOVE     = '#F4A060'; // Bingo's fur orange (movement + turns + set speed)
+  var COLOUR_TURN     = '#F4A060'; // same — merged into Movement
+  var COLOUR_MISC     = '#E37939'; // Bingo's orange patches (wait — lives in Control)
+  var COLOUR_LOOP     = '#BF6430'; // deep Bingo rust (toward her outline brown)
+  var COLOUR_LIGHT    = '#EBA548'; // warm Bingo gold (LED / lights)
 
   // ── SVG icon helper ─────────────────────────────────────────────────────────
   function icon(inner, w, h) {

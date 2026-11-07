@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Starling Robotics: Bluey Edition</title>
-  <link rel="icon" href="assets/logo.svg" />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Karla:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/bluey-logo.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Fredoka:wght@500;600;700&family=Karla:wght@500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- Blockly core and built-in blocks -->
   <script src="../node_modules/blockly/blockly_compressed.js"></script>
@@ -18,20 +18,21 @@
 
   <style>
     :root {
-      /* Bingo: warm orange + cream tummy */
-      --bingo-dark:  #D9772B;
-      --bingo:       #F4A259;
-      --bingo-light: #FBD3A6;
-      --cream:       #FFF6EA;
-      --cream-text:  #FFFDF8;
-      /* Bluey: bright and soft blues */
-      --bluey-dark:  #2E5C9A;
-      --bluey:       #4A8FD4;
-      --bluey-light: #9CC8F0;
-      --bluey-pale:  #E3F0FB;
-      --sky:         #DDEEFB;
-      --navy:        #1F3A5F;
-      --navy-soft:   #36598A;
+      /* Bingo (from character art): fur #FAB070, patches #E37939, shading #CD8C59, cream #FDF9D9; --accent = softened fur tone for highlights */
+      --bingo-dark:  #CD8C59;
+      --bingo:       #E37939;
+      --bingo-light: #FAB070;
+      --cream:       #FDF9D9;
+      --cream-text:  #FDF9D9;
+      --accent:      #F2A66E;
+      /* Bluey (from character art): fur #8CC5EB, tummy #D4EBFA, patches #413F64; #3B8FCC = deeper fur tone for the header */
+      --bluey-dark:  #3B8FCC;
+      --bluey:       #8CC5EB;
+      --bluey-light: #8CC5EB;
+      --bluey-pale:  #EEF7FD;
+      --sky:         #D4EBFA;
+      --navy:        #413F64;
+      --navy-soft:   #413F64;
 
       --status-ok:    #4E8A4A;
       --status-error: #C4523A;
@@ -57,33 +58,48 @@
 
     /* ── Top bar ── */
     #header {
-      background: var(--bluey);
+      background: var(--bluey-dark);
       padding: 12px 22px;
-      border-bottom: 5px solid var(--bingo);
+      border-bottom: 5px solid var(--accent);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 10px 14px;
-      box-shadow: 0 4px 14px rgba(46, 92, 154, 0.28);
+      box-shadow: 0 4px 14px rgba(65, 63, 100, 0.22);
       flex-shrink: 0;
       z-index: 10;
       position: relative;
     }
 
-    #logo {
-      width: 46px;
-      height: 46px;
+    #logos { display: flex; gap: 8px; flex-shrink: 0; }
+    .logo-badge {
+      width: 54px;
+      height: 54px;
       flex-shrink: 0;
       border-radius: 50%;
-      object-fit: cover;
-      filter: drop-shadow(0 2px 3px rgba(20, 50, 90, 0.25));
+      background: var(--sky);
+      border: 3px solid #FFFFFF;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(43, 44, 63, 0.3);
     }
+    .logo-badge.bingo { background: var(--cream); }
+    .logo {
+      width: 46px;
+      height: 46px;
+      display: block;
+      margin-bottom: -1px;
+    }
+    .logo-badge.bingo .logo { width: 44px; height: 44px; }
 
     #header h1 {
-      font-weight: 700;
+      font-family: 'Bagel Fat One', 'Fredoka', 'Chalkboard SE', sans-serif;
+      font-weight: 400;
       font-size: 1.6rem;
-      color: var(--cream-text);
-      text-shadow: 0 2px 0 rgba(31, 58, 95, 0.35);
+      color: #FFFFFF;
+      text-shadow: 0 2px 0 rgba(65, 63, 100, 0.45);
       margin-right: auto;
       letter-spacing: 0.01em;
       white-space: nowrap;
@@ -98,24 +114,24 @@
       font-size: 1rem;
       cursor: pointer;
       transition: transform 0.12s, box-shadow 0.12s;
-      box-shadow: 0 3px 6px rgba(31, 58, 95, 0.16);
+      box-shadow: 0 3px 6px rgba(65, 63, 100, 0.16);
       letter-spacing: 0.2px;
       white-space: nowrap;
       flex-shrink: 0;
     }
-    .btn:hover  { transform: translateY(-2px); box-shadow: 0 5px 12px rgba(31, 58, 95, 0.22); }
-    .btn:active { transform: scale(0.95); box-shadow: 0 1px 3px rgba(31, 58, 95, 0.14); }
-    .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none !important; box-shadow: none; }
+    .btn:hover  { transform: translateY(-2px); box-shadow: 0 5px 12px rgba(65, 63, 100, 0.22); }
+    .btn:active { transform: scale(0.95); box-shadow: 0 1px 3px rgba(65, 63, 100, 0.14); }
+    .btn:disabled { background: rgba(255, 255, 255, 0.35) !important; color: rgba(255, 255, 255, 0.85) !important; cursor: not-allowed; transform: none !important; box-shadow: none; }
 
     #btn-run    { background: var(--bingo-light); color: var(--navy); }
-    #btn-upload { background: var(--bingo); color: var(--navy); }
-    #btn-ports  { background: var(--cream); color: var(--navy); font-size: 0.88rem; }
+    #btn-upload { background: var(--bingo); color: #FFFFFF; }
+    #btn-ports  { background: #FFFFFF; color: var(--navy); font-size: 0.88rem; }
     #btn-abort  { background: var(--status-error); color: var(--cream-text); }
 
     #port-select {
       padding: 9px 16px;
       border-radius: 50px;
-      background: var(--cream);
+      background: #FFFFFF;
       color: var(--navy);
       border: none;
       font-family: 'Karla', sans-serif;
@@ -123,14 +139,14 @@
       font-size: 0.9rem;
       outline: none;
       cursor: pointer;
-      box-shadow: inset 0 0 0 2px rgba(217, 119, 43, 0.4);
+      box-shadow: inset 0 0 0 2px rgba(242, 166, 110, 0.7);
       max-width: 200px;
       overflow: hidden;
       text-overflow: ellipsis;
       flex-shrink: 1;
       min-width: 0;
     }
-    #port-select:focus { box-shadow: inset 0 0 0 2px var(--bluey); }
+    #port-select:focus { box-shadow: inset 0 0 0 2px var(--accent); }
 
     /* ── Main area ── */
     #main {
@@ -147,8 +163,8 @@
     /* ── Right panel ── */
     #panel {
       width: 360px;
-      background: var(--bluey-pale) !important;
-      border-left: 3px solid var(--bluey-light) !important;
+      background: var(--bluey) !important;
+      border-left: 3px solid var(--bluey-dark) !important;
       display: flex;
       flex-direction: column;
       overflow: hidden;
@@ -158,7 +174,7 @@
     #panel-tabs {
       display: flex;
       gap: 8px;
-      background: var(--cream);
+      background: var(--bluey);
       padding: 10px 10px 0;
     }
 
@@ -169,30 +185,32 @@
       cursor: pointer;
       font-weight: 600;
       font-size: 0.92rem;
-      color: var(--navy-soft);
-      opacity: 0.55;
+      color: var(--navy);
+      opacity: 0.7;
       border-radius: 18px 18px 0 0;
       transition: color 0.2s, opacity 0.2s, background 0.2s;
     }
-    .tab.active { color: var(--bluey-dark); opacity: 1; background: var(--bluey-pale); }
+    .tab.active { color: var(--bingo); opacity: 1; background: #F3F9FD; box-shadow: inset 0 4px 0 var(--accent); }
 
     #panel-content {
       flex: 1;
       overflow: auto;
       padding: 16px;
+      background: #F3F9FD;
     }
 
     #code-output {
       font-family: 'Courier New', monospace;
       font-size: 0.88rem;
-      color: var(--bluey-dark);
+      color: var(--navy);
       white-space: pre-wrap;
       overflow-wrap: anywhere;
       line-height: 1.6;
-      background: var(--cream);
+      background: #FFFFFF;
       border-radius: 18px;
       padding: 16px;
-      box-shadow: 0 2px 8px rgba(46, 92, 154, 0.14);
+      box-shadow: 0 2px 8px rgba(65, 63, 100, 0.1);
+      border: 2px solid var(--bluey-pale);
       display: block;
       max-width: 100%;
     }
@@ -202,15 +220,16 @@
       font-weight: 700;
       font-size: 0.95rem;
       line-height: 1.9;
-      background: var(--cream);
+      background: #FFFFFF;
       border-radius: 18px;
       padding: 16px;
-      box-shadow: 0 2px 8px rgba(46, 92, 154, 0.14);
+      box-shadow: 0 2px 8px rgba(65, 63, 100, 0.1);
+      border: 2px solid var(--bluey-pale);
     }
 
     .status-ok    { color: var(--status-ok); }
     .status-error { color: var(--status-error); }
-    .status-info  { color: var(--bluey); }
+    .status-info  { color: var(--navy-soft); }
     .status-warn  { color: var(--status-warn); }
 
     /* ── Spinner ── */
@@ -255,8 +274,8 @@
        rail without the saturation of --bluey-light. Mirrors #panel's right-hand border so
        the workspace sits symmetrically framed between the two side panels. */
     .blocklyToolboxDiv {
-      background: #C9E1F7 !important;
-      border-right: 3px solid var(--bluey-light) !important;
+      background: #D4EBFA !important;
+      border-right: 3px solid var(--bluey-dark) !important;
       box-shadow: none;
       width: 210px !important;
       min-width: 210px !important;
@@ -293,14 +312,17 @@
   <!-- Hidden SVG filter used to recolour the (grey, raster) trash can icon -->
   <svg width="0" height="0" style="position:absolute">
     <filter id="trashTint" color-interpolation-filters="sRGB">
-      <feFlood flood-color="#9CC8F0" result="tintColor" />
+      <feFlood flood-color="#F2A66E" result="tintColor" />
       <feComposite in="tintColor" in2="SourceGraphic" operator="in" />
     </filter>
   </svg>
 
   <!-- Header / toolbar -->
   <div id="header">
-    <img id="logo" src="assets/logo.svg" alt="Paw print logo" />
+    <div id="logos">
+      <div class="logo-badge"><img class="logo" src="assets/bluey-logo.png" alt="Bluey" /></div>
+      <div class="logo-badge bingo"><img class="logo" src="assets/bingo-logo.png" alt="Bingo" /></div>
+    </div>
     <h1>Starling Robotics: Bluey Edition</h1>
 
     <select id="port-select">
