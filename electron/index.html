@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Starling Robotics: Bluey Edition</title>
   <link rel="icon" href="assets/bluey-logo.png" />
-  <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Fredoka:wght@500;600;700&family=Karla:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="assets/fonts.css" rel="stylesheet">
 
   <!-- Blockly core and built-in blocks -->
   <script src="../node_modules/blockly/blockly_compressed.js"></script>
@@ -37,6 +37,19 @@
       --status-ok:    #4E8A4A;
       --status-error: #C4523A;
       --status-warn:  #C97A22;
+
+      /* Aliases used by the toolbar, upload steps and settings (shared with the Starling app) */
+      --surface:   #FFFFFF;
+      --line:      #CFE3F3;
+      --ink:       var(--navy);
+      --muted:     #6C6A8E;
+      --on-navy:   var(--cream);
+      --peri:      var(--bluey-dark);
+      --peri-pale: var(--bluey-pale);
+      --star:      var(--bingo-light);
+      --display:   'Fredoka', 'Chalkboard SE', sans-serif;
+      --body:      'Karla', 'Chalkboard SE', sans-serif;
+      --mono:      'Courier New', monospace;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -157,7 +170,7 @@
 
     #blockly-div {
       flex: 1;
-      height: 100%;
+      min-height: 0;
     }
 
     /* ── Right panel ── */
@@ -306,6 +319,113 @@
     .blocklyTrash image {
       filter: url(#trashTint);
     }
+    [hidden] { display: none !important; }
+
+    /* ── Update banner ── */
+    #update-banner {
+      display: flex; align-items: center; gap: 12px;
+      padding: 8px 22px;
+      background: #fff4dc;
+      border-bottom: 1px solid #f3dca3;
+      font-family: var(--display); font-size: 0.95rem; color: var(--navy);
+      flex-shrink: 0;
+    }
+    #update-banner .spacer { flex: 1; }
+    #update-banner .btn { padding: 6px 16px; font-size: 0.9rem; }
+    #update-download { background: var(--star); border-color: var(--star); font-weight: 600; }
+
+    /* ── Workspace toolbar (file / undo / settings) ── */
+    #work { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+    #workbar {
+      display: flex; align-items: center; gap: 6px;
+      padding: 8px 12px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      flex-shrink: 0;
+      overflow-x: auto;
+    }
+    .wb {
+      font-family: var(--display); font-weight: 500; font-size: 0.88rem;
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 12px;
+      border: 1px solid var(--line); border-radius: 999px;
+      background: var(--surface); color: var(--navy);
+      cursor: pointer; white-space: nowrap; flex-shrink: 0;
+    }
+    .wb svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .wb:hover:not(:disabled) { background: var(--peri-pale); border-color: var(--peri); }
+    .wb:disabled { opacity: 0.4; cursor: not-allowed; }
+    .wb-sep { width: 1px; height: 22px; background: var(--line); margin: 0 4px; flex-shrink: 0; }
+    #file-info {
+      flex: 1; min-width: 0;
+      display: flex; align-items: center; justify-content: flex-end; gap: 6px;
+      font-family: var(--display); font-size: 0.88rem; color: var(--muted);
+      white-space: nowrap; padding: 0 4px;
+    }
+    /* The program name doubles as a rename box */
+    #file-name {
+      font: inherit; font-weight: 500; color: var(--navy);
+      background: transparent;
+      border: 1px solid transparent; border-radius: 8px;
+      padding: 4px 8px;
+      min-width: 0; max-width: 280px;
+      text-align: right; text-overflow: ellipsis;
+      cursor: text;
+    }
+    #file-name:hover { border-color: var(--line); }
+    #file-name:focus { outline: none; border-color: var(--peri); background: var(--surface); text-align: left; }
+    .icon-btn { padding: 9px !important; display: inline-grid; place-items: center; }
+    .icon-btn svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    #save-state.saved { color: var(--status-ok); }
+
+    /* ── Upload steps ── */
+    .steps { list-style: none; display: grid; gap: 10px; margin-bottom: 14px; font-family: var(--display); font-weight: 500; }
+    .steps li { display: flex; align-items: center; gap: 10px; color: var(--muted); line-height: 1.35; }
+    .steps .dot {
+      width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0;
+      display: grid; place-items: center;
+      border: 2px solid var(--line); background: var(--surface);
+      font-size: 0.8rem; font-weight: 700;
+    }
+    .steps li.active { color: var(--navy); }
+    .steps li.active .dot { border-color: var(--star); border-top-color: transparent; animation: spin 0.8s linear infinite; }
+    .steps li.done { color: var(--status-ok); }
+    .steps li.done .dot { background: var(--status-ok); border-color: var(--status-ok); color: #fff; }
+    .steps li.failed { color: var(--status-error); }
+    .steps li.failed .dot { background: var(--status-error); border-color: var(--status-error); color: #fff; }
+    .steps small { display: block; font-family: var(--body); font-weight: 400; font-size: 0.8rem; color: var(--muted); }
+    .show-me { color: var(--peri); font-weight: 700; margin-left: 4px; }
+    .show-me:hover { color: var(--navy); }
+    .err-detail { color: var(--status-error); font-family: var(--mono); font-size: 0.72rem; font-weight: 500; white-space: pre-wrap; line-height: 1.5; }
+
+    /* ── Settings dialog ── */
+    #settings {
+      margin: auto;   /* the global reset removes <dialog>'s built-in centring */
+      border: 1px solid var(--line); border-radius: 20px; padding: 0;
+      width: min(460px, calc(100vw - 32px));
+      color: var(--ink); background: var(--surface);
+      box-shadow: 0 20px 60px rgba(27, 42, 92, 0.25);
+    }
+    #settings::backdrop { background: rgba(24, 36, 77, 0.35); }
+    #settings form { padding: 22px 24px; display: grid; gap: 16px; }
+    #settings h2 { font-family: var(--display); font-weight: 600; font-size: 1.3rem; color: var(--navy); }
+    .opt { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; align-items: start; cursor: pointer; }
+    .opt input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--navy); grid-row: span 2; }
+    .opt b { font-family: var(--display); font-weight: 500; color: var(--navy); }
+    .opt span { font-size: 0.88rem; color: var(--muted); }
+    .settings-foot { display: flex; align-items: center; gap: 10px; border-top: 1px solid var(--line); padding-top: 14px; }
+    #version-info { flex: 1; font-size: 0.85rem; color: var(--muted); }
+    #settings .btn { padding: 7px 16px; font-size: 0.9rem; }
+    #settings-done { background: var(--navy); color: var(--on-navy); }
+
+    /* ── Bigger blocks & text (teacher setting) ── */
+    body.large .btn { font-size: 1.1rem; padding: 12px 24px; }
+    body.large #port-select, body.large .wb { font-size: 1rem; }
+    body.large .tab { font-size: 1.05rem; }
+    body.large #status-output { font-size: 1.1rem; }
+    body.large #code-output { font-size: 0.95rem; }
+    body.large .blocklyTreeLabel { font-size: 1.3rem !important; }
+    body.large .blocklyToolboxDiv .blocklyTreeRow { height: 64px !important; }
   </style>
 </head>
 <body>
@@ -333,11 +453,32 @@
     <button class="btn" id="btn-run">Show the Code</button>
     <button class="btn" id="btn-upload">Send to Car!</button>
     <button class="btn" id="btn-abort" style="display:none">Stop!</button>
+    <button class="btn icon-btn" id="btn-settings-hdr" title="Settings" aria-label="Settings" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+  </div>
+
+  <!-- Shown when a newer version is on GitHub -->
+  <div id="update-banner" hidden>
+    <span>🎉 A new version (<b id="update-version"></b>) is available!</span>
+    <span class="spacer"></span>
+    <button class="btn" id="update-download">Download</button>
+    <button class="btn" id="update-later">Later</button>
   </div>
 
   <!-- Main content -->
   <div id="main">
-    <div id="blockly-div"></div>
+    <div id="work">
+      <div id="workbar">
+        <button class="wb" id="wb-new" title="Start over"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New</button>
+        <button class="wb" id="wb-open" title="Open a saved program"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Open</button>
+        <button class="wb" id="wb-save" title="Save to a file"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></svg>Save</button>
+        <span class="wb-sep"></span>
+        <button class="wb" id="wb-undo" title="Undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Undo</button>
+        <button class="wb" id="wb-redo" title="Redo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg>Redo</button>
+        <span id="file-info"><input id="file-name" value="Untitled program" spellcheck="false" autocomplete="off" aria-label="Program name" title="Click to rename your program" /><span id="save-state"></span></span>
+        <button class="wb" id="wb-settings" title="Teacher settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</button>
+      </div>
+      <div id="blockly-div"></div>
+    </div>
 
     <div id="panel">
       <div id="panel-tabs">
@@ -350,6 +491,26 @@
       </div>
     </div>
   </div>
+
+  <!-- Teacher settings -->
+  <dialog id="settings">
+    <form method="dialog">
+      <h2>Settings</h2>
+      <label class="opt"><input type="checkbox" id="set-show-code" />
+        <b>Show the Arduino code</b><span>Shows the "Show the Code" button and the Arduino Code tab. Turn off for younger kids.</span></label>
+      <label class="opt"><input type="checkbox" id="set-large" />
+        <b>Bigger blocks and text</b><span>Easier to read and drag, especially on small screens or projectors.</span></label>
+      <label class="opt"><input type="checkbox" id="set-toolbar" />
+        <b>Show the file toolbar</b><span>The New, Open, Save, Undo and Redo bar above the blocks. When it's hidden, open Settings from the gear at the top right.</span></label>
+      <label class="opt"><input type="checkbox" id="set-updates" />
+        <b>Check for new versions</b><span>When the app opens, look online for a newer version and offer a download link.</span></label>
+      <div class="settings-foot">
+        <span id="version-info"></span>
+        <button class="btn" type="button" id="check-now">Check now</button>
+        <button class="btn" id="settings-done" value="done">Done</button>
+      </div>
+    </form>
+  </dialog>
 
   <!-- Blockly XML toolbox (injected by toolbox.js as window.CAR_TOOLBOX) -->
   <script src="../src/ui/renderer.js"></script>
