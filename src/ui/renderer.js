@@ -377,6 +377,7 @@
     btnAbort.disabled = false;
     clearStatus();
     log('<span class="status-info"><span class="spinner"></span>Sending your code to the car…</span>');
+    log('<span class="status-info">(The very first time on a new computer, this can take a few minutes while it downloads the Arduino tools.)</span>');
 
     var result;
     try {
